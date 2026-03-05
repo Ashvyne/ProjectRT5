@@ -296,6 +296,39 @@
             transform: translateY(-4px);
             color: white;
         }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero-doc h1.display-4 {
+                font-size: 2.2rem;
+            }
+
+            .hero-doc p.lead {
+                font-size: 1rem;
+            }
+
+            .galeri {
+                padding: 60px 0;
+            }
+
+            .navbar-collapse {
+                background: white;
+                padding: 1rem;
+                border-radius: 8px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                margin-top: 10px;
+            }
+
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .btn-outline-success {
+                display: block;
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
     </style>
 </head>
 
@@ -416,14 +449,7 @@
                 </div>
             </div>
 
-            <!-- Petunjuk Penggunaan -->
-            <div class="upload-instruction mx-auto" style="max-width: 800px;" data-aos="fade-up" data-aos-delay="300">
-                <i class="fa-regular fa-folder-open mb-3" style="font-size: 2.5rem; color: var(--primary-green);"></i>
-                <h5 class="fw-bold mb-2">Penyimpanan Foto</h5>
-                <p class="mb-0">Simpan foto-foto kegiatan Anda di dalam folder <code>assets/images/</code> lalu ubah
-                    atribut `<code class="bg-light px-2 py-1 rounded border">src="assets/images/nama-foto.jpg"</code>`
-                    pada HTML.</p>
-            </div>
+
         </div>
     </section>
 
