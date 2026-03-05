@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri & Dokumentasi - RT 05 Mancingan XI</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS CSS (Animate On Scroll) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0f172a;
+            --primary-green: #059669;
+            --accent-green: #10b981;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 4px;
+        }
+
+        /* Navbar Bootstrap Override */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-blue) !important;
+            font-size: 1.5rem;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-green);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #1f2937 !important;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+
+        /* Hero Documentasi */
+        .hero-doc {
+            height: 40vh;
+            min-height: 380px;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(5, 150, 105, 0.7)),
+                url('assets/images/foto2.jpg') center/cover no-repeat;
+            position: relative;
+            z-index: 1;
+            padding-top: 80px;
+        }
+
+        /* Bubble Animasi BG di Hero */
+        .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            backdrop-filter: blur(2px);
+            animation: rise 15s infinite ease-in;
+        }
+
+        .bubble:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 10%;
+            animation-duration: 8s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 25px;
+            height: 25px;
+            left: 20%;
+            animation-duration: 6s;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 55px;
+            height: 55px;
+            left: 35%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 85px;
+            height: 85px;
+            left: 50%;
+            animation-duration: 12s;
+            animation-delay: 0s;
+        }
+
+        .bubble:nth-child(5) {
+            width: 35px;
+            height: 35px;
+            left: 65%;
+            animation-duration: 9s;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(6) {
+            width: 100px;
+            height: 100px;
+            left: 80%;
+            animation-duration: 14s;
+            animation-delay: 2s;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0) scale(1);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translateX(50px) scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                bottom: 60vh;
+                transform: translateX(-50px) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        /* Galeri Box */
+        .galeri {
+            padding: 80px 0;
+            background-color: var(--white);
+            min-height: 50vh;
+        }
+
+        .galeri-item {
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            background-color: var(--bg-light);
+            aspect-ratio: 4/3;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .galeri-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .galeri-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeri-item:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            transform: translateY(-8px);
+        }
+
+        .galeri-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.5rem 1.2rem 1rem;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            color: white;
+            transform: translateY(10px);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .galeri-item:hover .galeri-caption {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .galeri-caption h5 {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .galeri-caption p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 0;
+        }
+
+        /* Upload Instruction */
+        .upload-instruction {
+            background: var(--bg-light);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            border: 1px dashed #cbd5e1;
+            color: var(--text-gray);
+            text-align: center;
+            margin-top: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .upload-instruction:hover {
+            background: white;
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Footer Sama Dengan Index */
+        footer {
+            background-color: var(--primary-blue);
+            padding: 70px 0 20px;
+            color: #cbd5e1;
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand i {
+            color: var(--accent-green);
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary-green);
+            transform: translateY(-4px);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Bootstrap Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-leaf"></i> RT 05
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navCollapse">
+                <i class="fa-solid fa-bars-staggered" style="font-size: 1.5rem; color: var(--primary-blue);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navCollapse">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#kegiatan">Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#informasi">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page"
+                            href="dokumentasi.html">Dokumentasi</a></li>
+                </ul>
+                <a href="#kontak" class="btn btn-outline-success rounded-pill px-4 ms-lg-3">Kontak Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Documentasi -->
+    <header class="hero-doc d-flex align-items-center position-relative">
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+        <div class="container text-center position-relative z-2">
+            <h1 class="display-4 fw-bold text-white mb-3" data-aos="zoom-in" data-aos-duration="1000">Galeri &
+                Dokumentasi</h1>
+            <p class="lead text-white-50 mx-auto" style="max-width: 600px;" data-aos="fade-up" data-aos-duration="1200"
+                data-aos-delay="200">Momen kebersamaan dan rekaman aktivitas warga RT 05 Mancingan XI</p>
+        </div>
+    </header>
+
+    <!-- Galeri Section -->
+    <section class="galeri bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color: var(--primary-blue);" data-aos="fade-down">Album Kegiatan Terakhir
+                </h2>
+                <p class="text-muted" data-aos="fade-down" data-aos-delay="100">Dokumentasikan setiap momen berharga
+                    lingkungan kita</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Item 1 -->
+                <div class="col-sm-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="100">
+                    <div class="galeri-item">
+                        <img src="assets/images/foto1.jpg" alt="Kerja Bakti">
+                        <div class="galeri-caption">
+                            <h5>Kerja Bakti Bersama</h5>
+                            <p>Minggu, 10 Maret 2026</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="col-sm-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="galeri-item">
+                        <img src="assets/images/foto2.jpg" alt="Rapat Pemuda">
+                        <div class="galeri-caption">
+                            <h5>Rapat Karang Taruna</h5>
+                            <p>Sabtu, 02 Maret 2026</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="col-sm-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="300">
+                    <div class="galeri-item">
+                        <img src="assets/images/foto3.jpg" alt="Kegiatan Warga">
+                        <div class="galeri-caption">
+                            <h5>Lomba HUT RI</h5>
+                            <p>Agustus 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="col-sm-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="400">
+                    <div class="galeri-item">
+                        <img src="assets/images/foto4.jpg" alt="Dokumentasi">
+                        <div class="galeri-caption">
+                            <h5>Pengajian Rutin</h5>
+                            <p>Pekan pertama Januari</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="col-sm-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="500">
+                    <div class="galeri-item">
+                        <img src="assets/images/foto1.jpg" alt="Gotong royong">
+                        <div class="galeri-caption">
+                            <h5>Pembangunan Poskamling</h5>
+                            <p>November 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="col-sm-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="600">
+                    <div class="galeri-item">
+                        <img src="assets/images/foto3.jpg" alt="Bansos">
+                        <div class="galeri-caption">
+                            <h5>Pembagian Bansos</h5>
+                            <p>Desember 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Petunjuk Penggunaan -->
+            <div class="upload-instruction mx-auto" style="max-width: 800px;" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-regular fa-folder-open mb-3" style="font-size: 2.5rem; color: var(--primary-green);"></i>
+                <h5 class="fw-bold mb-2">Penyimpanan Foto</h5>
+                <p class="mb-0">Simpan foto-foto kegiatan Anda di dalam folder <code>assets/images/</code> lalu ubah
+                    atribut `<code class="bg-light px-2 py-1 rounded border">src="assets/images/nama-foto.jpg"</code>`
+                    pada HTML.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="footer-brand"><i class="fa-solid fa-leaf"></i> RT 05 Mancingan XI</div>
+                    <p class="mb-4 pe-lg-5">Website resmi layanan informasi dan kegiatan warga RT 05. Bersama-sama
+                        mewujudkan lingkungan yang asri, guyub rukun, dan sejahtera sesuai nilai budaya lokal.</p>
+                    <div class="d-flex">
+                        <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h5 class="text-white mb-4 fw-bold">Kontak & Lokasi</h5>
+                    <div class="d-flex align-items-start mb-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-success me-3"></i>
+                        <div>Mancingan XI, Kretek, Kec. Kretek,<br>Kabupanten Bantul, Yogyakarta 55772</div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fa-solid fa-envelope text-success me-3"></i>
+                        <div>info@rt05mancingan11.com</div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fa-solid fa-phone text-success me-3"></i>
+                        <div>+62 812-3456-7890</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center" style="font-size: 0.9rem;">
+                &copy; 2026 Pengurus RT 05 Mancingan XI. Semua Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Scroll Animate JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-back',
+            once: false, // repeat animations
+            offset: 80,
+            mirror: true
+        });
+
+        // Sticky Navbar
+        window.addEventListener('scroll', function () {
+            var navbar = document.getElementById('mainNav');
+            if (window.scrollY > 40) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.85)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.08)';
+            }
+        });
+    </script>
+</body>
+
+</html>
